@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAFSANY – Présentation Entreprise</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700;900&family=Barlow+Condensed:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C8102E;
+    --red-dark: #8B0000;
+    --red-light: #E8192E;
+    --dark: #0A0A0A;
+    --dark2: #111111;
+    --dark3: #1A1A1A;
+    --steel: #2C2C2C;
+    --silver: #9E9E9E;
+    --white: #FFFFFF;
+    --offwhite: #F0F0F0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: #000;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+  }
+
+  /* ── SLIDESHOW WRAPPER ── */
+  .slideshow {
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .7s ease, transform .7s ease;
+    transform: translateX(60px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .slide.active {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateX(0);
+  }
+  .slide.prev {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+
+  /* ── SHARED COMPONENTS ── */
+  .logo-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: absolute;
+    top: 22px;
+    left: 28px;
+    z-index: 10;
+  }
+  .logo-badge .gear-icon {
+    width: 38px;
+    height: 38px;
+    background: var(--red);
+    clip-path: polygon(50% 0%,61% 15%,79% 9%,80% 28%,100% 33%,90% 50%,100% 67%,80% 72%,79% 91%,61% 85%,50% 100%,39% 85%,21% 91%,20% 72%,0% 67%,10% 50%,0% 33%,20% 28%,21% 9%,39% 15%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    color: white;
+  }
+  .logo-badge .brand-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: white;
+    letter-spacing: 3px;
+  }
+
+  .slide-number {
+    position: absolute;
+    bottom: 22px;
+    right: 28px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    color: rgba(255,255,255,.4);
+    letter-spacing: 2px;
+  }
+
+  .red-bar { width: 60px; height: 4px; background: var(--red); margin: 12px 0 20px; }
+  .red-line-v { width: 3px; background: var(--red); margin-right: 14px; flex-shrink: 0; }
+
+  /* ══════════════════════════════
+     SLIDE 1 – COVER
+  ══════════════════════════════ */
+  .slide-cover {
+    background: var(--dark);
+    align-items: center;
+    justify-content: center;
+  }
+  .cover-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(135deg, rgba(200,16,46,.18) 0%, transparent 50%),
+      repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(255,255,255,.02) 60px, rgba(255,255,255,.02) 61px),
+      repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(255,255,255,.02) 60px, rgba(255,255,255,.02) 61px);
+  }
+  .cover-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(200,16,46,.25) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    animation: pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:.6; transform:translate(-50%,-50%) scale(1);} 50%{opacity:1; transform:translate(-50%,-50%) scale(1.1);} }
+
+  .cover-content {
+    position: relative;
+    text-align: center;
+    z-index: 5;
+    padding: 20px;
+  }
+  .cover-gear-big {
+    width: 110px; height: 110px;
+    background: var(--red);
+    clip-path: polygon(50% 0%,61% 15%,79% 9%,80% 28%,100% 33%,90% 50%,100% 67%,80% 72%,79% 91%,61% 85%,50% 100%,39% 85%,21% 91%,20% 72%,0% 67%,10% 50%,0% 33%,20% 28%,21% 9%,39% 15%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    animation: spin-slow 20s linear infinite;
+  }
+  .cover-gear-big .h-letter {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 50px;
+    color: white;
+    margin-top: 4px;
+  }
+  @keyframes spin-slow { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+
+  .cover-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 7vw, 80px);
+    color: white;
+    line-height: .95;
+    letter-spacing: 3px;
+    text-shadow: 0 0 40px rgba(200,16,46,.5);
+  }
+  .cover-title span { color: var(--red); }
+  .cover-sep {
+    width: 80px; height: 3px;
+    background: var(--red);
+    margin: 20px auto;
+  }
+  .cover-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(13px, 2vw, 17px);
+    color: var(--silver);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .cover-tagline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(12px, 1.6vw, 15px);
+    color: rgba(255,255,255,.5);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+  }
+
+  /* ══════════════════════════════
+     SLIDE 2 – QUI SOMMES-NOUS
+  ══════════════════════════════ */
+  .slide-who {
+    background: var(--dark2);
+    flex-direction: row;
+  }
+  .who-left {
+    width: 48%;
+    background: var(--dark3);
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .who-left::after {
+    content: '';
+    position: absolute;
+    right: -1px; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--red);
+  }
+  .who-left-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 0% 100%, rgba(200,16,46,.12) 0%, transparent 60%);
+  }
+  .slide-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    color: var(--red);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .slide-h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 58px);
+    color: white;
+    line-height: 1;
+    letter-spacing: 2px;
+  }
+  .slide-h1 .accent { color: var(--red); }
+  .slide-body {
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    color: var(--silver);
+    line-height: 1.7;
+    margin-top: 16px;
+  }
+  .who-right {
+    flex: 1;
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+  }
+  .pillar-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 20px;
+    background: var(--steel);
+    border-left: 4px solid var(--red);
+    transition: background .3s;
+  }
+  .pillar-card:hover { background: #333; }
+  .pillar-icon {
+    width: 40px; height: 40px;
+    background: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+  .pillar-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .pillar-desc {
+    font-size: 12px;
+    color: var(--silver);
+    margin-top: 3px;
+    line-height: 1.5;
+  }
+
+  /* ══════════════════════════════
+     SLIDE 3 – FOURNITURE
+  ══════════════════════════════ */
+  .slide-dark-header {
+    background: var(--dark2);
+    flex-direction: column;
+  }
+  .slide-header-band {
+    background: var(--red);
+    padding: 28px 48px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .slide-header-band::after {
+    content: '';
+    position: absolute;
+    right: -30px; top: 0; bottom: 0;
+    width: 80px;
+    background: rgba(0,0,0,.15);
+    transform: skewX(-10deg);
+  }
+  .band-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(32px, 5vw, 52px);
+    color: white;
+    letter-spacing: 3px;
+  }
+  .band-sub {
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    color: rgba(255,255,255,.75);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .cards-grid {
+    flex: 1;
+    padding: 28px 48px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-content: center;
+  }
+  .service-card {
+    background: var(--steel);
+    padding: 0 0 20px 0;
+    position: relative;
+    overflow: hidden;
+    transition: transform .3s, background .3s;
+  }
+  .service-card .service-card-icon,
+  .service-card .service-card-title,
+  .service-card .service-card-desc { padding-left: 20px; padding-right: 20px; }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .4s;
+  }
+  .service-card:hover { transform: translateY(-4px); background: #333; }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card-icon {
+    width: 48px; height: 48px;
+    background: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 12px;
+    margin-left: 20px;
+    margin-top: 4px;
+  }
+  .service-card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .service-card-desc {
+    font-size: 12px;
+    color: var(--silver);
+    line-height: 1.6;
+  }
+
+  /* ══════════════════════════════
+     SLIDE 4 – MANUTENTION & LEVAGE
+  ══════════════════════════════ */
+  .slide-split {
+    flex-direction: row;
+    background: var(--dark);
+  }
+  .split-content {
+    width: 50%;
+    padding: 50px 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .split-content::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 15%; bottom: 15%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--red) 50%, transparent);
+  }
+  .split-visual {
+    flex: 1;
+    background: var(--steel);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .split-visual-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 80% 50%, rgba(200,16,46,.15) 0%, transparent 70%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.01) 0px, rgba(255,255,255,.01) 1px, transparent 1px, transparent 20px);
+  }
+  .equip-illustration {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+  .equip-icon-big {
+    font-size: 100px;
+    display: block;
+    filter: drop-shadow(0 0 20px rgba(200,16,46,.4));
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-12px);} }
+  .equip-caption {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    color: var(--red);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 12px;
+  }
+
+  .bullet-list { list-style: none; margin-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .bullet-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    color: var(--offwhite);
+    padding: 10px 14px;
+    background: rgba(255,255,255,.04);
+    border-left: 3px solid var(--red);
+    transition: background .3s;
+  }
+  .bullet-list li:hover { background: rgba(200,16,46,.1); }
+  .bullet-list li::before { content: '▸'; color: var(--red); font-size: 12px; }
+
+  /* ══════════════════════════════
+     SLIDE 5 – MAINTENANCE
+  ══════════════════════════════ */
+  .slide-maintenance {
+    background: var(--dark2);
+    flex-direction: column;
+  }
+  .maint-top {
+    padding: 36px 48px 28px;
+  }
+  .maint-grid {
+    flex: 1;
+    padding: 0 48px 36px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    align-content: center;
+  }
+  .maint-card {
+    background: var(--steel);
+    padding: 22px 24px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    border-top: 3px solid var(--red);
+    transition: background .3s;
+  }
+  .maint-card:hover { background: #303030; }
+  .maint-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--red);
+    line-height: 1;
+    opacity: .6;
+    flex-shrink: 0;
+  }
+  .maint-card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .maint-card-desc {
+    font-size: 12px;
+    color: var(--silver);
+    line-height: 1.6;
+    margin-top: 6px;
+  }
+
+  /* ══════════════════════════════
+     SLIDE 6 – ÉQUIPEMENTS
+  ══════════════════════════════ */
+  .slide-equip {
+    background: var(--dark);
+    flex-direction: row;
+  }
+  .equip-left {
+    width: 55%;
+    padding: 50px 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .equip-items { margin-top: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .equip-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    background: var(--steel);
+    border-left: 4px solid var(--red);
+    transition: transform .2s, background .3s;
+  }
+  .equip-item:hover { transform: translateX(6px); background: #333; }
+  .equip-item-icon {
+    width: 38px; height: 38px;
+    background: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .equip-item-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .equip-right {
+    flex: 1;
+    background: var(--steel);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .equip-right-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(200,16,46,.12) 0%, transparent 70%),
+      repeating-linear-gradient(-45deg, rgba(255,255,255,.01) 0, rgba(255,255,255,.01) 1px, transparent 1px, transparent 24px);
+  }
+  .equip-right-content { position: relative; z-index: 2; text-align: center; padding: 20px; }
+
+  /* ══════════════════════════════
+     SLIDE 7 – RÉALISATIONS
+  ══════════════════════════════ */
+  .slide-real {
+    background: var(--dark2);
+    flex-direction: column;
+  }
+  .real-header { padding: 36px 48px 24px; }
+  .real-grid {
+    flex: 1;
+    padding: 0 48px 36px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    align-content: center;
+  }
+  .real-card {
+    background: var(--steel);
+    padding: 26px 22px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform .3s;
+  }
+  .real-card:hover { transform: translateY(-6px); }
+  .real-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--red);
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .real-card:hover::after { opacity: 1; }
+  .real-card-icon { font-size: 42px; margin-bottom: 12px; }
+  .real-card-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--red);
+    line-height: 1;
+  }
+  .real-card-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 6px;
+  }
+  .real-card-sub {
+    font-size: 11px;
+    color: var(--silver);
+    margin-top: 4px;
+  }
+
+  /* ══════════════════════════════
+     SLIDE 8 – CONTACT
+  ══════════════════════════════ */
+  .slide-contact {
+    background: var(--dark);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(200,16,46,.2) 0%, transparent 60%),
+      repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(255,255,255,.015) 60px, rgba(255,255,255,.015) 61px),
+      repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(255,255,255,.015) 60px, rgba(255,255,255,.015) 61px);
+  }
+  .contact-content { position: relative; z-index: 2; }
+  .contact-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 6vw, 64px);
+    color: white;
+    letter-spacing: 4px;
+  }
+  .contact-title span { color: var(--red); }
+  .contact-sep { width: 80px; height: 3px; background: var(--red); margin: 16px auto 32px; }
+  .contact-items { display: flex; flex-direction: column; gap: 18px; align-items: center; }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 32px;
+    background: var(--steel);
+    min-width: 380px;
+    border-left: 4px solid var(--red);
+    transition: background .3s, transform .3s;
+  }
+  .contact-item:hover { background: #333; transform: translateX(6px); }
+  .contact-item-icon {
+    width: 40px; height: 40px;
+    background: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .contact-item-text {
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    color: var(--offwhite);
+    text-align: left;
+  }
+  .contact-item-label {
+    font-size: 10px;
+    color: var(--red);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  /* ══════════════════════════════
+     NAVIGATION
+  ══════════════════════════════ */
+  .nav-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 50px;
+    background: rgba(10,10,10,.95);
+    border-top: 1px solid rgba(200,16,46,.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    z-index: 100;
+  }
+  .nav-btn {
+    background: none;
+    border: none;
+    color: var(--silver);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0 20px;
+    height: 100%;
+    cursor: pointer;
+    transition: color .3s, background .3s;
+    position: relative;
+  }
+  .nav-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--red);
+    transform: scaleX(0);
+    transition: transform .3s;
+  }
+  .nav-btn:hover { color: white; background: rgba(200,16,46,.08); }
+  .nav-btn:hover::after { transform: scaleX(1); }
+  .nav-btn.current { color: var(--red); }
+  .nav-btn.current::after { transform: scaleX(1); }
+
+  .arrow-btn {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px; height: 44px;
+    background: rgba(200,16,46,.85);
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 101;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .3s, transform .3s;
+    backdrop-filter: blur(4px);
+  }
+  .arrow-btn:hover { background: var(--red); transform: translateY(-50%) scale(1.1); }
+  .arrow-btn.prev-btn { left: 12px; }
+  .arrow-btn.next-btn { right: 12px; }
+
+  /* Progress bar */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: var(--red);
+    transition: width .5s ease;
+    z-index: 200;
+    box-shadow: 0 0 10px rgba(200,16,46,.6);
+  }
+
+  /* HAFSANY watermark */
+  .watermark {
+    position: absolute;
+    bottom: 60px;
+    left: 48px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: rgba(255,255,255,.12);
+    text-transform: uppercase;
+  }
+
+  /* ══ PHOTO ELEMENTS ══ */
+  .card-photo {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 16px;
+    filter: brightness(.85) saturate(1.1);
+    transition: filter .4s;
+  }
+  .service-card:hover .card-photo { filter: brightness(1) saturate(1.3); }
+
+  .photo-panel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  .photo-panel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(.65) saturate(1.1);
+  }
+  .photo-panel-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(200,16,46,.25) 0%, rgba(0,0,0,.4) 100%);
+  }
+  .photo-panel-caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 20px;
+    background: linear-gradient(to top, rgba(0,0,0,.8) 0%, transparent 100%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: white;
+    letter-spacing: 3px;
+    text-align: center;
+  }
+  .photo-panel-caption span { color: var(--red); }
+
+  /* Photo strip for maintenance slide */
+  .photo-strip {
+    display: flex;
+    gap: 0;
+    height: 120px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .photo-strip-item {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+  }
+  .photo-strip-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(.7) saturate(1.2);
+    transition: filter .4s, transform .4s;
+  }
+  .photo-strip-item:hover img { filter: brightness(1) saturate(1.4); transform: scale(1.06); }
+  .photo-strip-item::after {
+    content: attr(data-label);
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 6px 10px;
+    background: linear-gradient(to top, rgba(0,0,0,.85) 0%, transparent 100%);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    color: rgba(255,255,255,.8);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .photo-strip-item:nth-child(odd)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(200,16,46,.08);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* Photo grid for equip-right */
+  .photo-grid-panel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 3px;
+    overflow: hidden;
+  }
+  .photo-grid-item {
+    position: relative;
+    overflow: hidden;
+  }
+  .photo-grid-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(.7) saturate(1.1);
+    transition: filter .4s, transform .5s;
+  }
+  .photo-grid-item:hover img { filter: brightness(1) saturate(1.3); transform: scale(1.08); }
+  .photo-grid-item::after {
+    content: attr(data-tag);
+    position: absolute;
+    bottom: 8px; left: 8px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    color: rgba(255,255,255,.7);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: rgba(0,0,0,.5);
+    padding: 2px 6px;
+  }
+  .photo-grid-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(200,16,46,.15) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .photo-grid-badge {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    text-align: center;
+    pointer-events: none;
+  }
+  .photo-grid-badge-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--red);
+    letter-spacing: 4px;
+    text-shadow: 0 0 20px rgba(200,16,46,.6);
+  }
+  .photo-grid-badge-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div class="progress-bar" id="progress"></div>
+
+<!-- Prev / Next arrows -->
+<button class="arrow-btn prev-btn" onclick="changeSlide(-1)">&#8592;</button>
+<button class="arrow-btn next-btn" onclick="changeSlide(1)">&#8594;</button>
+
+<div class="slideshow" id="slideshow">
+
+  <!-- ══ SLIDE 1 ── COVER ══ -->
+  <div class="slide active" id="s1">
+    <div class="cover-bg"></div>
+    <div class="cover-glow"></div>
+    <div class="cover-content">
+      <div class="cover-gear-big"><span class="h-letter">H</span></div>
+      <div class="cover-title">
+        PRÉSENTATION<br>DE <span>L'ENTREPRISE</span>
+      </div>
+      <div class="cover-sep"></div>
+      <div class="cover-sub">Fourniture, Maintenance &amp; Manutention Industrielle</div>
+      <div class="cover-tagline">Votre partenaire industriel de confiance au Maroc</div>
+    </div>
+    <div class="slide-number">01 / 08</div>
+  </div>
+
+  <!-- ══ SLIDE 2 ── QUI SOMMES-NOUS ══ -->
+  <div class="slide" id="s2">
+    <div class="who-left">
+      <div class="who-left-bg"></div>
+      <div class="logo-badge" style="position:relative;top:auto;left:auto;margin-bottom:32px;">
+        <div class="gear-icon">H</div>
+        <div class="brand-name">HAFSANY</div>
+      </div>
+      <div class="slide-label">À propos</div>
+      <div class="slide-h1">QUI SOMMES<br><span class="accent">NOUS ?</span></div>
+      <div class="red-bar"></div>
+      <div class="slide-body">
+        HAFSANY est spécialisée dans les <strong style="color:white">solutions industrielles intégrées</strong>, offrant une gamme complète de services pour répondre aux besoins des entreprises industrielles au Maroc et en Afrique.
+      </div>
+    </div>
+    <div class="who-right">
+      <div class="pillar-card">
+        <div class="pillar-icon">🎯</div>
+        <div>
+          <div class="pillar-title">Notre Mission</div>
+          <div class="pillar-desc">Fournir des solutions industrielles complètes et fiables qui optimisent la performance opérationnelle de nos clients.</div>
+        </div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">🔭</div>
+        <div>
+          <div class="pillar-title">Notre Vision</div>
+          <div class="pillar-desc">Devenir le partenaire industriel de référence en Afrique du Nord, reconnu pour notre expertise et notre réactivité.</div>
+        </div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">⚙️</div>
+        <div>
+          <div class="pillar-title">Expertise &amp; Réactivité</div>
+          <div class="pillar-desc">Une équipe d'experts terrain disponible 24h/24 pour assurer la continuité de vos opérations industrielles.</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-number">02 / 08</div>
+  </div>
+
+  <!-- ══ SLIDE 3 ── FOURNITURE INDUSTRIELLE ══ -->
+  <div class="slide slide-dark-header" id="s3">
+    <div class="logo-badge"><div class="gear-icon">H</div><div class="brand-name">HAFSANY</div></div>
+    <div class="slide-header-band">
+      <div class="band-title">Fourniture Industrielle</div>
+      <div class="band-sub">Approvisionnement · Qualité · Disponibilité</div>
+    </div>
+    <div class="cards-grid">
+      <div class="service-card">
+        <img class="card-photo" src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=500&h=160&q=80" alt="Consommables électriques" onerror="this.style.display='none'">
+        <div class="service-card-icon">🔌</div>
+        <div class="service-card-title">Consommables Électriques</div>
+        <div class="service-card-desc">Câbles, disjoncteurs, fusibles, lubrifiants, abrasifs et visserie pour la production.</div>
+      </div>
+      <div class="service-card">
+        <img class="card-photo" src="https://images.unsplash.com/photo-1565126759730-23e1fd1b29fb?auto=format&fit=crop&w=500&h=160&q=80" alt="Pièces mécaniques" onerror="this.style.display='none'">
+        <div class="service-card-icon">⚙️</div>
+        <div class="service-card-title">Pièces Mécaniques</div>
+        <div class="service-card-desc">Stock permanent de pièces critiques : engrenages, roulements, arbres et transmissions.</div>
+      </div>
+      <div class="service-card">
+        <img class="card-photo" src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=500&h=160&q=80" alt="Outillage et EPI" onerror="this.style.display='none'">
+        <div class="service-card-icon">🦺</div>
+        <div class="service-card-title">Outillage &amp; EPI</div>
+        <div class="service-card-desc">Équipements de protection individuelle et outillage professionnel certifié.</div>
+      </div>
+    </div>
+    <div class="watermark">HAFSANY GROUP</div>
+    <div class="slide-number">03 / 08</div>
+  </div>
+
+  <!-- ══ SLIDE 4 ── MANUTENTION & LEVAGE ══ -->
+  <div class="slide slide-split" id="s4">
+    <div class="split-content">
+      <div class="logo-badge" style="position:relative;top:auto;left:auto;margin-bottom:28px;">
+        <div class="gear-icon">H</div><div class="brand-name">HAFSANY</div>
+      </div>
+      <div class="slide-label">Services</div>
+      <div class="slide-h1">MANUTENTION<br>&amp; <span style="color:var(--red)">LEVAGE</span></div>
+      <div class="red-bar"></div>
+      <ul class="bullet-list">
+        <li>Vente &amp; Location d'Équipements Lourds</li>
+        <li>Chariots Élévateurs de Grande Capacité</li>
+        <li>Grues Mobiles &amp; Ponts Roulants</li>
+        <li>Équipements de Levage Industriel</li>
+      </ul>
+    </div>
+    <div class="split-visual">
+      <div class="photo-panel">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=700&h=500&q=80" alt="Manutention et levage industriel" onerror="this.src=''; this.parentElement.style.background='var(--steel)'">
+        <div class="photo-panel-overlay"></div>
+        <div class="photo-panel-caption">MANUTENTION · <span>LEVAGE</span> · TRANSPORT</div>
+      </div>
+    </div>
+    <div class="slide-number">04 / 08</div>
+  </div>
+
+  <!-- ══ SLIDE 5 ── MAINTENANCE INDUSTRIELLE ══ -->
+  <div class="slide slide-maintenance" id="s5">
+    <div class="logo-badge"><div class="gear-icon">H</div><div class="brand-name">HAFSANY</div></div>
+    <div class="maint-top" style="padding-top:60px;">
+      <div class="slide-label">Services techniques</div>
+      <div class="slide-h1">Maintenance<br><span style="color:var(--red)">Industrielle</span></div>
+      <div class="red-bar" style="margin-bottom:0;"></div>
+    </div>
+    <div class="maint-grid">
+      <div class="maint-card">
+        <div class="maint-num">01</div>
+        <div>
+          <div class="maint-card-title">Maintenance Préventive &amp; Curative</div>
+          <div class="maint-card-desc">Plans de maintenance adaptés pour éviter les pannes et réduire les arrêts de production.</div>
+        </div>
+      </div>
+      <div class="maint-card">
+        <div class="maint-num">02</div>
+        <div>
+          <div class="maint-card-title">Diagnostic Technique</div>
+          <div class="maint-card-desc">Analyse approfondie de vos équipements pour identifier et anticiper les défaillances.</div>
+        </div>
+      </div>
+      <div class="maint-card">
+        <div class="maint-num">03</div>
+        <div>
+          <div class="maint-card-title">Remise en Conformité</div>
+          <div class="maint-card-desc">Mise aux normes réglementaires de vos installations selon les standards en vigueur.</div>
+        </div>
+      </div>
+      <div class="maint-card">
+        <div class="maint-num">04</div>
+        <div>
+          <div class="maint-card-title">Installation &amp; Clés en Main</div>
+          <div class="maint-card-desc">Prise en charge complète de l'installation et mise en service de vos équipements.</div>
+        </div>
+      </div>
+    </div>
+    <div class="watermark">HAFSANY GROUP</div>
+    <div class="photo-strip">
+      <div class="photo-strip-item" data-label="Diagnostic Électrique">
+        <img src="https://images.unsplash.com/photo-1487611272449-39c8fd41cfe5?auto=format&fit=crop&w=400&h=130&q=80" alt="Maintenance électrique" onerror="this.style.background='#2c2c2c'">
+      </div>
+      <div class="photo-strip-item" data-label="Maintenance Mécanique">
+        <img src="https://images.unsplash.com/photo-1581091870622-1c38d27e7826?auto=format&fit=crop&w=400&h=130&q=80" alt="Maintenance mécanique" onerror="this.style.background='#2c2c2c'">
+      </div>
+      <div class="photo-strip-item" data-label="Outillage Professionnel">
+        <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=400&h=130&q=80" alt="Outillage industriel" onerror="this.style.background='#2c2c2c'">
+      </div>
+      <div class="photo-strip-item" data-label="Installation Clés en Main">
+        <img src="https://images.unsplash.com/photo-1565514158740-064f34bd6cfd?auto=format&fit=crop&w=400&h=130&q=80" alt="Installation industrielle" onerror="this.style.background='#2c2c2c'">
+      </div>
+    </div>
+    <div class="slide-number">05 / 08</div>
+  </div>
+
+  <!-- ══ SLIDE 6 ── ÉQUIPEMENTS INDUSTRIELS ══ -->
+  <div class="slide slide-equip" id="s6">
+    <div class="equip-left">
+      <div class="logo-badge" style="position:relative;top:auto;left:auto;margin-bottom:24px;">
+        <div class="gear-icon">H</div><div class="brand-name">HAFSANY</div>
+      </div>
+      <div class="slide-label">Catalogue</div>
+      <div class="slide-h1">Équipements<br><span style="color:var(--red)">Industriels</span></div>
+      <div class="red-bar"></div>
+      <div class="equip-items">
+        <div class="equip-item">
+          <div class="equip-item-icon">⚙️</div>
+          <div class="equip-item-text">Machines-Outils de Précision</div>
+        </div>
+        <div class="equip-item">
+          <div class="equip-item-icon">🏭</div>
+          <div class="equip-item-text">Ateliers Clés en Main</div>
+        </div>
+        <div class="equip-item">
+          <div class="equip-item-icon">🔨</div>
+          <div class="equip-item-text">Solutions d'Usinage &amp; Formage</div>
+        </div>
+        <div class="equip-item">
+          <div class="equip-item-icon">📦</div>
+          <div class="equip-item-text">Installation de Parcs Machines</div>
+        </div>
+      </div>
+    </div>
+    <div class="equip-right">
+      <div class="equip-right-bg"></div>
+      <div class="photo-grid-panel">
+        <div class="photo-grid-item" data-tag="CNC · Usinage">
+          <img src="https://images.unsplash.com/photo-1565514158740-064f34bd6cfd?auto=format&fit=crop&w=400&h=250&q=80" alt="Machine CNC industrielle" onerror="this.style.background='#1a1a1a'">
+        </div>
+        <div class="photo-grid-item" data-tag="Électrique · Câblage">
+          <img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=400&h=250&q=80" alt="Tableau électrique" onerror="this.style.background='#1a1a1a'">
+        </div>
+        <div class="photo-grid-item" data-tag="Mécanique · Pièces">
+          <img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=400&h=250&q=80" alt="Engrenages mécaniques" onerror="this.style.background='#1a1a1a'">
+        </div>
+        <div class="photo-grid-item" data-tag="Outillage · Atelier">
+          <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=400&h=250&q=80" alt="Outillage professionnel" onerror="this.style.background='#1a1a1a'">
+        </div>
+        <div class="photo-grid-overlay"></div>
+        <div class="photo-grid-badge">
+          <div class="photo-grid-badge-text">PRÉCISION · FIABILITÉ</div>
+          <div class="photo-grid-badge-sub">Solutions Intégrées</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-number">06 / 08</div>
+  </div>
+
+  <!-- ══ SLIDE 7 ── RÉALISATIONS ══ -->
+  <div class="slide slide-real" id="s7">
+    <div class="logo-badge"><div class="gear-icon">H</div><div class="brand-name">HAFSANY</div></div>
+    <div class="real-header" style="padding-top:60px;">
+      <div class="slide-label">Portfolio</div>
+      <div class="slide-h1">NOS <span style="color:var(--red)">RÉALISATIONS</span></div>
+      <div class="red-bar" style="margin-bottom:0;"></div>
+    </div>
+    <div class="real-grid">
+      <div class="real-card">
+        <div class="real-card-icon">🏗️</div>
+        <div class="real-card-num">150+</div>
+        <div class="real-card-label">Projets de Levage</div>
+        <div class="real-card-sub">Réalisés avec succès au Maroc</div>
+      </div>
+      <div class="real-card">
+        <div class="real-card-icon">🏭</div>
+        <div class="real-card-num">80+</div>
+        <div class="real-card-label">Ateliers Installés</div>
+        <div class="real-card-sub">Clés en main, opérationnels</div>
+      </div>
+      <div class="real-card">
+        <div class="real-card-icon">🤝</div>
+        <div class="real-card-num">200+</div>
+        <div class="real-card-label">Clients Satisfaits</div>
+        <div class="real-card-sub">Industries diverses</div>
+      </div>
+      <div class="real-card">
+        <div class="real-card-icon">⚡</div>
+        <div class="real-card-num">10+</div>
+        <div class="real-card-label">Années d'Expertise</div>
+        <div class="real-card-sub">Au service de l'industrie</div>
+      </div>
+      <div class="real-card">
+        <div class="real-card-icon">🔧</div>
+        <div class="real-card-num">500+</div>
+        <div class="real-card-label">Maintenances</div>
+        <div class="real-card-sub">Préventives &amp; Curatives</div>
+      </div>
+      <div class="real-card">
+        <div class="real-card-icon">📍</div>
+        <div class="real-card-num">15+</div>
+        <div class="real-card-label">Villes Couvertes</div>
+        <div class="real-card-sub">Présence nationale</div>
+      </div>
+    </div>
+    <div class="slide-number">07 / 08</div>
+  </div>
+
+  <!-- ══ SLIDE 8 ── CONTACT ══ -->
+  <div class="slide slide-contact" id="s8">
+    <div class="contact-bg"></div>
+    <div class="contact-content">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:13px;color:var(--red);letter-spacing:6px;margin-bottom:8px;">PARLONS DE VOTRE PROJET</div>
+      <div class="contact-title">CONTACTEZ<span>-NOUS</span></div>
+      <div class="contact-sep"></div>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div class="contact-item-text">
+            <div class="contact-item-label">Siège Social</div>
+            Casablanca, Maroc
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">✉️</div>
+          <div class="contact-item-text">
+            <div class="contact-item-label">Email</div>
+            HAFSANY1@GMAIL.COM
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🌐</div>
+          <div class="contact-item-text">
+            <div class="contact-item-label">Site Web</div>
+            WWW.HAFSANYGROUP.COM
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:36px;font-family:'Barlow Condensed',sans-serif;font-size:12px;color:rgba(255,255,255,.25);letter-spacing:4px;text-transform:uppercase;">
+        Votre partenaire industriel de confiance au Maroc
+      </div>
+    </div>
+    <div class="slide-number">08 / 08</div>
+  </div>
+
+</div><!-- /slideshow -->
+
+<!-- Nav Bar -->
+<div class="nav-bar">
+  <button class="nav-btn current" onclick="goTo(0)">Accueil</button>
+  <button class="nav-btn" onclick="goTo(1)">Qui sommes-nous</button>
+  <button class="nav-btn" onclick="goTo(2)">Fourniture</button>
+  <button class="nav-btn" onclick="goTo(3)">Manutention</button>
+  <button class="nav-btn" onclick="goTo(4)">Maintenance</button>
+  <button class="nav-btn" onclick="goTo(5)">Équipements</button>
+  <button class="nav-btn" onclick="goTo(6)">Réalisations</button>
+  <button class="nav-btn" onclick="goTo(7)">Contact</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const navBtns = document.querySelectorAll('.nav-btn');
+  const progress = document.getElementById('progress');
+  let current = 0;
+
+  function goTo(index) {
+    slides[current].classList.remove('active');
+    slides[current].classList.add('prev');
+    setTimeout(() => slides[current].classList.remove('prev'), 700);
+    navBtns[current].classList.remove('current');
+
+    current = (index + slides.length) % slides.length;
+
+    slides[current].classList.add('active');
+    navBtns[current].classList.add('current');
+
+    // Progress bar
+    const pct = ((current + 1) / slides.length) * 100;
+    progress.style.width = pct + '%';
+  }
+
+  function changeSlide(dir) { goTo(current + dir); }
+
+  // Keyboard nav
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   changeSlide(-1);
+  });
+
+  // Touch swipe
+  let startX = 0;
+  document.addEventListener('touchstart', e => { startX = e.touches[0].clientX; });
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50) changeSlide(dx < 0 ? 1 : -1);
+  });
+
+  // Init progress
+  progress.style.width = (1 / slides.length * 100) + '%';
+</script>
+</body>
+</html>
